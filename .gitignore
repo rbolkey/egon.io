@@ -53,3 +53,7 @@ Thumbs.db
 
 # workmux worktrees
 egon.io__worktrees/
+
+# local docs (symlinked across worktrees)
+/docs/brainstorms/
+/docs/plans/

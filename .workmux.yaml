@@ -6,6 +6,8 @@ files:
     - "<global>"
     - node_modules
     - .angular
+    - docs/brainstorms
+    - docs/plans
 
 post_create:
   - npm ci
