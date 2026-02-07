@@ -111,7 +111,7 @@ export class AutoLayoutService {
     // Build group-to-parent mapping
     const nodeToGroup = new Map<string, string>();
     for (const group of groups) {
-      if (group.children) {
+      if (group.children && group.children.length > 0) {
         for (const child of group.children) {
           nodeToGroup.set(child.id, group.id);
         }
@@ -123,6 +123,34 @@ export class AutoLayoutService {
         groupIds.has(group.parent.id)
       ) {
         nodeToGroup.set(group.id, group.parent.id);
+      }
+    }
+
+    // Fallback: use spatial containment for elements not yet assigned to a group.
+    // After import, diagram-js may not establish parent-child relationships,
+    // so we check whether each element's position falls within a group's bounds.
+    if (groups.length > 0) {
+      for (const obj of allCanvasObjects) {
+        if (
+          groupIds.has(obj.id) ||
+          nodeToGroup.has(obj.id) ||
+          obj.type === ElementTypes.TEXTANNOTATION ||
+          obj.type === ElementTypes.CONNECTION ||
+          obj.type.includes(ElementTypes.ACTIVITY)
+        ) {
+          continue;
+        }
+        for (const group of groups) {
+          if (
+            obj.x >= group.x &&
+            obj.x <= group.x + group.width &&
+            obj.y >= group.y &&
+            obj.y <= group.y + group.height
+          ) {
+            nodeToGroup.set(obj.id, group.id);
+            break;
+          }
+        }
       }
     }
 
