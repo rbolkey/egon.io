@@ -9,6 +9,7 @@ import { DialogService } from '../../../../domain/services/dialog.service';
 import { ExportService } from '../../../../tools/export/services/export.service';
 import { LabelDictionaryService } from '../../../../tools/label-dictionary/services/label-dictionary.service';
 import { ModelerService } from 'src/app/tools/modeler/services/modeler.service';
+import { AutoLayoutService } from 'src/app/tools/autolayout/services/auto-layout.service';
 
 @Component({
   selector: 'app-header',
@@ -36,6 +37,7 @@ export class HeaderComponent {
     private dialogService: DialogService,
     private exportService: ExportService,
     private labelDictionaryService: LabelDictionaryService,
+    private autoLayoutService: AutoLayoutService,
   ) {
     this.isReplay$ = this.replayService.replayOn$;
     this.isDirty$ = this.dirtyFlagService.dirty$;
@@ -107,6 +109,10 @@ export class HeaderComponent {
 
   openImportFromUrlDialog(): void {
     this.importService.openImportFromUrlDialog(this.dirtyFlagService.dirty);
+  }
+
+  onAutoLayout(): void {
+    this.autoLayoutService.applyAutoLayout();
   }
 
   get hasDomainStory() {

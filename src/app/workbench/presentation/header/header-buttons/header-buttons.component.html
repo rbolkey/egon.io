@@ -15,6 +15,19 @@
     </button>
 
     <button
+      [disabled]="!hasDomainStory"
+      [class.disabled]="!hasDomainStory"
+      class="headerButton"
+      title="Auto Layout"
+      (click)="autoLayout.emit()"
+    >
+      <span class="material-icons-outlined materialIconButton"
+        >account_tree</span
+      >
+      <div class="button-label">Auto Layout</div>
+    </button>
+
+    <button
       id="buttonImport"
       class="headerButton"
       title="Import story from file"

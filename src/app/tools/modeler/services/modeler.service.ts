@@ -206,6 +206,14 @@ export class ModelerService {
     this.dirtyFlagService.makeClean();
   }
 
+  applyStoryUpdate(domainStory: BusinessObject[]): void {
+    this.restart(undefined, domainStory);
+    this.fitStoryToScreen();
+    this.elementRegistryService.correctInitialize();
+    this.commandStackChanged();
+    this.startDebounce();
+  }
+
   getStory(): BusinessObject[] {
     return this.elementRegistryService
       .createObjectListForDSTDownload()

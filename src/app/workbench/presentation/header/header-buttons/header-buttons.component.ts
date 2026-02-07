@@ -51,4 +51,6 @@ export class HeaderButtonsComponent {
   openDownloadDialog = new EventEmitter<void>();
   @Output()
   openImportFromUrlDialog = new EventEmitter<void>();
+  @Output()
+  autoLayout = new EventEmitter<void>();
 }

@@ -85,6 +85,13 @@
             "*/unsavedChangesReminder/**"
           ],
           "mayUseAllBelow": true
+        },
+        {
+          "name": "autolayout",
+          "include": [
+            "*/autolayout/**"
+          ],
+          "mayUseAllBelow": true
         }
       ],
       "mayUseAllBelow": true

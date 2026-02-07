@@ -7,6 +7,7 @@ import { ExportService } from '../../../../tools/export/services/export.service'
 import { ModelerService } from '../../../../tools/modeler/services/modeler.service';
 import { ElementRegistryService } from '../../../../domain/services/element-registry.service';
 import { SettingsService } from '../../../services/settings/settings.service';
+import { AutoLayoutService } from '../../../../tools/autolayout/services/auto-layout.service';
 import { HeaderButtonsComponent } from '../header-buttons/header-buttons.component';
 import { MaterialModule } from 'src/app/material.module';
 import { HeaderComponent } from './header.component';
@@ -46,6 +47,10 @@ describe('HeaderComponent', () => {
         {
           provide: SettingsService,
           useValue: MockService(SettingsService),
+        },
+        {
+          provide: AutoLayoutService,
+          useValue: MockService(AutoLayoutService),
         },
       ],
     }).compileComponents();
