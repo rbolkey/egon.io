@@ -50,3 +50,6 @@ testem.log
 Thumbs.db
 *.xml
 /.angular/
+
+# workmux worktrees
+egon.io__worktrees/

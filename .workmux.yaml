@@ -1,0 +1,16 @@
+# Egon.io workmux configuration
+# Global config provides: agent, panes, nerdfont, status_icons, auto_name
+
+files:
+  symlink:
+    - "<global>"
+    - node_modules
+    - .angular
+
+post_create:
+  - npm ci
+
+pre_merge:
+  - npm run test
+  - npm run format:check
+  - npm run archlint
